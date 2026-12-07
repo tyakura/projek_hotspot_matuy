@@ -4,5 +4,49 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    --color-brand-950: #121A2D;
+    --color-brand-900: #173360;
+    --color-brand-800: #2A4966;
+    --color-brand-700: #0055A2;
+    --color-brand-500: #4D92A6;
+    --color-brand-400: #3DC2EA;
+    --color-brand-200: #91E2F2;
+    --color-brand-100: #C9ECE0;
+
+    --color-success-600: #16845B;
+    --color-success-100: #DDF5EA;
+    --color-warning-600: #B7791F;
+    --color-warning-100: #FFF2D6;
+    --color-danger-600: #C03945;
+    --color-danger-100: #FCE7E8;
+    --color-info-600: #1769AA;
+    --color-info-100: #E4F3FC;
+
+    --color-neutral-950: #111827;
+    --color-neutral-700: #374151;
+    --color-neutral-500: #6B7280;
+    --color-neutral-300: #D1D5DB;
+    --color-neutral-200: #E5E7EB;
+    --color-neutral-100: #F3F6FA;
+    --color-neutral-50: #F8FAFC;
+
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+    }
+
+    body {
+        @apply bg-neutral-100 text-neutral-950 antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
 }
