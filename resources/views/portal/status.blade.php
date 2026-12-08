@@ -279,9 +279,10 @@
             <button class="btn-logout" onclick="document.getElementById('logoutForm').submit()">
                 Keluar dari hotspot
             </button>
-            <form id="logoutForm" method="POST" action="{{ route('portal.logout') }}" style="display:none">
-                @csrf
-            </form>
+        <form method="POST" action="{{ route('portal.logout') }} ">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
         </div>
 
         <p class="note">

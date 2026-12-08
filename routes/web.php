@@ -45,8 +45,26 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 });
 
 // Captive portal pengguna hotspot (pratinjau desain — login asli ada di router).
-Route::view('/hotspot/login', 'portal.login')->name('portal.login');
-Route::view('/hotspot/status', 'portal.status')->name('portal.status');
-// Alias lama tetap jalan
-Route::view('/portal', 'portal.login')->name('portal.preview');
-Route::view('/portal/status', 'portal.status')->name('portal.status.preview');
+
+// Captive portal pengguna hotspot.
+Route::get('/hotspot/login', [PortalController::class, 'showLogin'])
+    ->name('portal.login');
+
+Route::post('/hotspot/login', [PortalController::class, 'login'])
+    ->name('portal.login.submit');
+
+Route::get('/hotspot/status', [PortalController::class, 'status'])
+    ->name('portal.status');
+
+Route::post('/hotspot/logout', [PortalController::class, 'logout'])
+    ->name('portal.logout');
+
+// Alias lama tetap berjalan.
+Route::get('/portal', [PortalController::class, 'showLogin'])
+    ->name('portal.preview');
+
+Route::post('/portal/login', [PortalController::class, 'login'])
+    ->name('portal.preview.submit');
+
+Route::get('/portal/status', [PortalController::class, 'status'])
+    ->name('portal.status.preview');
