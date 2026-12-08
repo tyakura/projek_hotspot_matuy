@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\ActiveSessionController;
 use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HotspotAccountController;
+use App\Http\Controllers\PortalController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman depan: pengarah ke login admin.
@@ -34,8 +36,17 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::delete('/accounts/{username}', [HotspotAccountController::class, 'destroy'])->name('accounts.destroy');
 
     Route::get('/logs', [ActivityLogController::class, 'index'])->name('logs.index');
+
+    // Manajemen akun administrator — hanya admin terautentikasi yang bisa akses.
+    Route::get('/admins', [AdminUserController::class, 'index'])->name('admin-users.index');
+    Route::get('/admins/create', [AdminUserController::class, 'create'])->name('admin-users.create');
+    Route::post('/admins', [AdminUserController::class, 'store'])->name('admin-users.store');
+    Route::delete('/admins/{adminUser}', [AdminUserController::class, 'destroy'])->name('admin-users.destroy');
 });
 
-// Pratinjau captive portal (halaman asli diunggah ke router, lihat public/hotspot).
+// Captive portal pengguna hotspot (pratinjau desain — login asli ada di router).
+Route::view('/hotspot/login', 'portal.login')->name('portal.login');
+Route::view('/hotspot/status', 'portal.status')->name('portal.status');
+// Alias lama tetap jalan
 Route::view('/portal', 'portal.login')->name('portal.preview');
 Route::view('/portal/status', 'portal.status')->name('portal.status.preview');

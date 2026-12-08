@@ -1,4 +1,11 @@
 {{-- Field form akun hotspot (dipakai create & edit) --}}
+@php
+    $isEdit = $isEdit ?? false;
+    $username = $username ?? old('username');
+    $profile = $profile ?? old('profile');
+    $limitUptime = $limitUptime ?? old('limit_uptime');
+    $comment = $comment ?? old('comment');
+@endphp
 <div>
     <label for="username" class="block text-[12px] font-medium text-neutral-700 mb-1.5">Username</label>
     <input id="username" name="username" type="text" value="{{ $username ?? '' }}" {{ $isEdit ? 'readonly' : 'required' }}

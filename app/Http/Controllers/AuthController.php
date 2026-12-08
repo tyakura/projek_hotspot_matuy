@@ -30,7 +30,7 @@ class AuthController extends Controller
 
             AdminActivityLogger::log('login', null, 'Admin masuk ke dashboard.');
 
-            return redirect()->intended(route('dashboard'));
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         return back()
@@ -42,7 +42,7 @@ class AuthController extends Controller
     {
         $admin = auth()->user();
         if ($admin) {
-            AdminActivityLogger::logFor($admin->id, 'logout', null, 'Admin keluar dari dashboard.');
+            AdminActivityLogger::logFor((int) $admin->id, 'logout', null, 'Admin keluar dari dashboard.');
         }
 
         auth()->logout();

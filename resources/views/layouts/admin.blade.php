@@ -38,6 +38,10 @@
                    class="{{ request()->routeIs('admin.logs.*') ? 'bg-brand-800 text-white' : 'text-brand-200/80 hover:bg-brand-900 hover:text-white' }} flex items-center gap-3 px-3 py-2.5 rounded-radius-md text-sm font-medium">
                     <x-icon name="history" class="w-5 h-5"/> Log aktivitas
                 </a>
+                <a href="{{ route('admin.admin-users.index') }}"
+                   class="{{ request()->routeIs('admin.admin-users.*') ? 'bg-brand-800 text-white' : 'text-brand-200/80 hover:bg-brand-900 hover:text-white' }} flex items-center gap-3 px-3 py-2.5 rounded-radius-md text-sm font-medium">
+                    <x-icon name="settings" class="w-5 h-5"/> Kelola admin
+                </a>
             </nav>
 
             <div class="px-3 pb-4">
