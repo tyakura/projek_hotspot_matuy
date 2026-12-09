@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Status Koneksi — Smart Hotspot</title>
+    <title>Status Koneksi — Matuy Hotspot</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -175,7 +175,7 @@
                 </svg>
             </div>
             <div>
-                <p class="brand-name">Smart Hotspot</p>
+                <p class="brand-name">Matuy Hotspot</p>
                 <p class="brand-sub">Status Koneksi</p>
             </div>
         </div>

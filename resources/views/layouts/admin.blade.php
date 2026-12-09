@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Dashboard') — Smart Hotspot Management</title>
+    <title>@yield('title', 'Dashboard') — Matuy Hotspot</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -16,8 +16,8 @@
                     <x-icon name="wifi" class="w-5 h-5 text-white"/>
                 </div>
                 <div>
-                    <p class="text-sm font-semibold leading-tight">Smart Hotspot</p>
-                    <p class="text-[12px] text-brand-200/80">Management System</p>
+                    <p class="text-sm font-semibold leading-tight">Matuy Hotspot</p>
+                    <p class="text-[12px] text-brand-200/80">Manajemen Hotspot</p>
                 </div>
             </div>
 
@@ -105,7 +105,7 @@
             </main>
 
             <footer class="px-4 sm:px-6 lg:px-8 py-4 text-[12px] text-neutral-500">
-                Smart Hotspot Management System — data ditampilkan langsung dari MikroTik.
+                Matuy Hotspot — data ditampilkan langsung dari MikroTik.
             </footer>
         </div>
     </div>
@@ -115,7 +115,7 @@
     <div data-sidebar-drawer class="fixed inset-y-0 left-0 z-50 w-[248px] bg-brand-950 text-white -translate-x-full transition-transform lg:hidden">
         <div class="flex items-center gap-3 px-6 h-16 border-b border-brand-800/60">
             <x-icon name="wifi" class="w-5 h-5 text-brand-400"/>
-            <p class="text-sm font-semibold">Smart Hotspot</p>
+            <p class="text-sm font-semibold">Matuy Hotspot</p>
         </div>
         <nav class="px-3 py-4 space-y-1">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-radius-md text-sm text-brand-200/80 hover:bg-brand-900">Dashboard</a>

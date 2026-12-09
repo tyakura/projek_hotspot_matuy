@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0;url=$(link-status)">
+    <title>Login Berhasil — Smart Hotspot</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: grid; place-items: center;
+            padding: 24px; background: #121a2d; color: #fff;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+        }
+        main { max-width: 360px; text-align: center; }
+        h1 { font-size: 22px; margin: 0 0 10px; }
+        p { color: #cbd5e1; line-height: 1.5; }
+        a { color: #3dc2ea; }
+    </style>
+    <script>
+        window.location.replace('$(link-status)');
+    </script>
+</head>
+<body>
+    <main>
+        <h1>Login berhasil!</h1>
+        <p>Mengalihkan ke halaman status koneksi Matuy Hotspot…</p>
+        <p><a href="$(link-status)">Buka halaman status</a></p>
+    </main>
+</body>
+</html>

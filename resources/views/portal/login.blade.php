@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Hotspot — Smart Hotspot</title>
+    <title>Login Hotspot — Matuy Hotspot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -235,7 +235,7 @@
                 </svg>
             </div>
             <div class="brand-text">
-                <p class="name">Smart Hotspot</p>
+                <p class="name">Matuy Hotspot</p>
                 <p class="sub">Jaringan Wi-Fi Kelompok TKJ &amp; RPL</p>
             </div>
         </div>

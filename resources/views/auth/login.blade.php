@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk Admin — Smart Hotspot Management</title>
+    <title>Masuk Admin — Matuy Hotspot</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -14,8 +14,8 @@
                 <x-icon name="wifi" class="w-6 h-6 text-white"/>
             </div>
             <div>
-                <p class="text-white font-bold leading-tight">Smart Hotspot</p>
-                <p class="text-brand-200/70 text-[12px]">Management System</p>
+                <p class="text-white font-bold leading-tight">Matuy Hotspot</p>
+                <p class="text-brand-200/70 text-[12px]">Manajemen Hotspot</p>
             </div>
         </div>
 
