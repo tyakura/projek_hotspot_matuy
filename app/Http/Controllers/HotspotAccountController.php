@@ -84,7 +84,7 @@ class HotspotAccountController extends Controller
             );
 
             return redirect()
-                ->route('accounts.index')
+                ->route('admin.accounts.index')
                 ->with('success', "Akun {$validated['username']} berhasil dibuat di MikroTik.");
         } catch (MikrotikException|\Throwable $e) {
             AdminActivityLogger::log('create_user', $validated['username'] ?? null, 'Gagal membuat akun: '.$e->getMessage(), 'failed');
@@ -99,12 +99,12 @@ class HotspotAccountController extends Controller
     {
         $status = $mikrotik->checkConnection();
         if (! $status['available']) {
-            return redirect()->route('accounts.index')->with('error', $status['message']);
+            return redirect()->route('admin.accounts.index')->with('error', $status['message']);
         }
 
         $account = $mikrotik->findHotspotUserByName($username);
         if ($account === null) {
-            return redirect()->route('accounts.index')->with('error', "Akun {$username} tidak ditemukan pada MikroTik.");
+            return redirect()->route('admin.accounts.index')->with('error', "Akun {$username} tidak ditemukan pada MikroTik.");
         }
 
         return view('accounts.edit', ['account' => $account]);
@@ -127,7 +127,7 @@ class HotspotAccountController extends Controller
         try {
             $account = $mikrotik->findHotspotUserByName($username);
             if ($account === null) {
-                return redirect()->route('accounts.index')->with('error', "Akun {$username} tidak ditemukan pada MikroTik.");
+                return redirect()->route('admin.accounts.index')->with('error', "Akun {$username} tidak ditemukan pada MikroTik.");
             }
 
             $mikrotik->updateHotspotUser(
@@ -158,7 +158,7 @@ class HotspotAccountController extends Controller
             );
 
             return redirect()
-                ->route('accounts.index')
+                ->route('admin.accounts.index')
                 ->with('success', "Akun {$username} berhasil diperbarui.");
         } catch (MikrotikException|\Throwable $e) {
             AdminActivityLogger::log('update_user', $username, 'Gagal memperbarui akun: '.$e->getMessage(), 'failed');
@@ -174,7 +174,7 @@ class HotspotAccountController extends Controller
         try {
             $account = $mikrotik->findHotspotUserByName($username);
             if ($account === null) {
-                return redirect()->route('accounts.index')->with('error', "Akun {$username} tidak ditemukan pada MikroTik.");
+                return redirect()->route('admin.accounts.index')->with('error', "Akun {$username} tidak ditemukan pada MikroTik.");
             }
 
             $mikrotik->deleteHotspotUser((string) $account['id']);
@@ -182,16 +182,16 @@ class HotspotAccountController extends Controller
             if ($mikrotik->findHotspotUserByName($username) !== null) {
                 AdminActivityLogger::log('delete_user', $username, 'Akun masih terlihat setelah perintah hapus.', 'failed');
 
-                return redirect()->route('accounts.index')->with('error', 'Akun masih ada. Penghapusan belum berhasil.');
+                return redirect()->route('admin.accounts.index')->with('error', 'Akun masih ada. Penghapusan belum berhasil.');
             }
 
             AdminActivityLogger::log('delete_user', $username, 'Akun hotspot dihapus dari MikroTik.');
 
-            return redirect()->route('accounts.index')->with('success', "Akun {$username} berhasil dihapus dari MikroTik.");
+            return redirect()->route('admin.accounts.index')->with('success', "Akun {$username} berhasil dihapus dari MikroTik.");
         } catch (MikrotikException|\Throwable $e) {
             AdminActivityLogger::log('delete_user', $username, 'Gagal menghapus akun: '.$e->getMessage(), 'failed');
 
-            return redirect()->route('accounts.index')->with('error', 'Gagal menghapus akun: '.$e->getMessage());
+            return redirect()->route('admin.accounts.index')->with('error', 'Gagal menghapus akun: '.$e->getMessage());
         }
     }
 }

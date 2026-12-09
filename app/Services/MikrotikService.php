@@ -125,30 +125,38 @@ class MikrotikService
     /**
      * Buat akun hotspot baru pada router.
      */
-    public function createHotspotUser(
-        string $username,
-        string $password,
-        ?string $profile = null,
-        ?string $limitUptime = null,
-        ?string $comment = null,
-    ): array {
-        $words = ['/ip/hotspot/user/add', "name={$username}", "password={$password}"];
-        if ($profile) {
-            $words[] = "profile={$profile}";
-        }
-        if ($limitUptime) {
-            $words[] = "limit-uptime={$limitUptime}";
-        }
-        if ($comment) {
-            $words[] = "comment={$comment}";
-        }
+public function createHotspotUser(
+    string $username,
+    string $password,
+    ?string $profile = null,
+    ?string $limitUptime = null,
+    ?string $comment = null,
+): array {
+    $words = [
+        '/ip/hotspot/user/add',
+        "=name={$username}",
+        "=password={$password}",
+    ];
 
-        $this->client()->execOrThrow($words);
-
-        // Verifikasi hasil dengan membaca ulang data dari MikroTik.
-        return $this->findHotspotUserByName($username)
-            ?? throw new MikrotikException("Akun dibuat tetapi tidak ditemukan saat diverifikasi: {$username}");
+    if ($profile) {
+        $words[] = "=profile={$profile}";
     }
+
+    if ($limitUptime) {
+        $words[] = "=limit-uptime={$limitUptime}";
+    }
+
+    if ($comment) {
+        $words[] = "=comment={$comment}";
+    }
+
+    $this->client()->execOrThrow($words);
+
+    return $this->findHotspotUserByName($username)
+        ?? throw new MikrotikException(
+            "Akun dibuat tetapi tidak ditemukan: {$username}"
+        );
+}
 
     /**
      * Cari akun hotspot berdasarkan username.
@@ -177,18 +185,23 @@ class MikrotikService
         ?string $comment = null,
     ): void {
         $words = ['/ip/hotspot/user/set', ".id={$routerId}"];
-        if ($password !== null && $password !== '') {
-            $words[] = "password={$password}";
-        }
-        if ($profile !== null) {
-            $words[] = "profile={$profile}";
-        }
-        if ($limitUptime !== null) {
-            $words[] = "limit-uptime={$limitUptime}";
-        }
-        if ($comment !== null) {
-            $words[] = "comment={$comment}";
-        }
+  $words = ['/ip/hotspot/user/set', "=.id={$routerId}"];
+
+if ($password !== null && $password !== '') {
+    $words[] = "=password={$password}";
+}
+
+if ($profile !== null) {
+    $words[] = "=profile={$profile}";
+}
+
+if ($limitUptime !== null) {
+    $words[] = "=limit-uptime={$limitUptime}";
+}
+
+if ($comment !== null) {
+    $words[] = "=comment={$comment}";
+}
 
         $this->client()->execOrThrow($words);
     }
@@ -198,7 +211,10 @@ class MikrotikService
      */
     public function deleteHotspotUser(string $routerId): void
     {
-        $this->client()->execOrThrow(['/ip/hotspot/user/remove', ".id={$routerId}"]);
+        $this->client()->execOrThrow([
+        '/ip/hotspot/user/remove',
+        "=.id={$routerId}",
+    ]);
     }
 
     /**
@@ -206,8 +222,10 @@ class MikrotikService
      */
     public function disconnectActiveSession(string $activeId): void
     {
-        $this->client()->execOrThrow(['/ip/hotspot/active/remove', ".id={$activeId}"]);
-    }
+        $this->client()->execOrThrow([
+            '/ip/hotspot/active/remove',
+            "=.id={$activeId}",
+]);    }
 
     /**
      * Format bytes RouterOS (angka) menjadi teks mudah dibaca.

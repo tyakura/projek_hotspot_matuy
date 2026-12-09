@@ -77,7 +77,7 @@
                                 </td>
                                 <td class="px-5 py-3.5 text-right">
                                     <form method="POST"
-                                          action="{{ route('admin.sessions.disconnect', rawurlencode((string) $s['id'])) }}"
+                                          action="{{ route('admin.sessions.disconnect', ['id' => $s['id']]) }}"
                                           data-confirm="Putuskan koneksi pengguna?|Pengguna {{ $s['user'] }} akan dikeluarkan dari sesi hotspot aktif.">
                                         @csrf
                                         <input type="hidden" name="username" value="{{ $s['user'] }}">

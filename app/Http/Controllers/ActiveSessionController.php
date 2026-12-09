@@ -43,20 +43,20 @@ class ActiveSessionController extends Controller
                 AdminActivityLogger::log('disconnect_user', $username, 'Sesi masih terlihat setelah perintah disconnect.', 'failed');
 
                 return redirect()
-                    ->route('sessions.index')
+                    ->route('admin.sessions.index')
                     ->with('error', "Sesi {$username} masih aktif. Perintah disconnect belum berhasil.");
             }
 
             AdminActivityLogger::log('disconnect_user', $username, 'Sesi pengguna diputus melalui MikroTik API.');
 
             return redirect()
-                ->route('sessions.index')
+                ->route('admin.sessions.index')
                 ->with('success', "Pengguna {$username} berhasil diputus dari hotspot.");
         } catch (\Throwable $e) {
             AdminActivityLogger::log('disconnect_user', $username, 'Gagal memutus sesi: '.$e->getMessage(), 'failed');
 
             return redirect()
-                ->route('sessions.index')
+                ->route('admin.sessions.index')
                 ->with('error', 'Gagal memutus sesi: '.$e->getMessage());
         }
     }
